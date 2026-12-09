@@ -22,7 +22,7 @@ window.SITE_DATA = {
     "sec4d": "<br>",
     "aboutLbl": "我是谁",
     "about1": "我是黄俊文，做 AIGC 影像。剧本、分镜、角色与场景、画面生成、剪辑、海报，通常一个人走完——所以每部片子的视觉是统一的，不会出现「前面像电影、后面像模板」。",
-    "about2": "目前交付 8 个项目、11 条成片，累计约 28 分钟。横屏漫剧、竖屏海外短剧、品牌短片，跑的是同一条流程：先把世界观和角色钉死，再生成画面，最后按剪辑节奏收口。",
+    "about2": "目前站内 7 部作品、14 条成片，累计约 18 分钟。横屏漫剧、竖屏海外短剧、品牌短片，跑的是同一条流程：先把世界观和角色钉死，再生成画面，最后按剪辑节奏收口。",
     "skills": "<span>剧本与分镜</span><span>角色与场景资产</span><span>画面生成与一致性控制</span><span>剪辑与调色</span><span>海报与视觉包装</span>",
     "cta": "想聊一部片子、一个角色，<br>或者一张海报。",
     "mail": "2931545463@qq.com",
@@ -31,9 +31,9 @@ window.SITE_DATA = {
     "footL": "© 2026 黄俊文 · 本站画面与影片均由 AIGC 工作流完成",
     "footR": "原型稿 v4 · 星夜深空展厅",
     "statOverride": {
-      "projects": 8,
-      "films": 11,
-      "mins": 28
+      "projects": 7,
+      "films": 14,
+      "mins": 18
     }
   },
   "works": [
@@ -1557,6 +1557,7 @@ window.SITE_DATA = {
       "poster": "assets/covers/film_qingxiao.jpg",
       "fps": "120FPS",
       "src": "assets/video/p16_mix.mp4",
+      "src60": "assets/video/p16_mix_60.mp4",
       "feat": true
     },
     {
