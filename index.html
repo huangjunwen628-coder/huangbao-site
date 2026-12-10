@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄俊文 · AIGC 影像｜星夜深空影像展厅</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306080F'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23C9B48C' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23C9B48C'/%3E%3C/svg%3E">
 <style>
   :root{
     --ink:#080B16;
@@ -385,6 +386,8 @@
   /* 空闲自动隐藏：2.5s 无操作渐隐并隐藏光标，动一下即回 */
   .player.idle .pctl{opacity:0;pointer-events:none}
   .player.idle{cursor:none}
+  /* 触屏端：控制条虽淡出，仍保留可点区域，避免"要点两下才进全屏" */
+  @media (hover:none){.player.idle .pctl{pointer-events:auto}}
   /* 帧率档位（仅多档片源出现） */
   .pctl .tier{width:auto;height:24px;padding:0 9px;border-radius:999px;border:1px solid rgba(201,180,140,.42);
     font-size:10.5px;letter-spacing:.06em;color:#E4D8BC;font-variant-numeric:tabular-nums}
@@ -1421,9 +1424,38 @@
     var pr = video.play();
     if (pr && pr.catch) pr.catch(function(){});
   });
-  video.addEventListener('click', function(){
-    if (video.paused){ ensureSrc(); video.play(); player.classList.add('hide-poster'); }
-    else video.pause();
+  /* 画面点击：单击 = 显示/隐藏控制条；双击 = 播放/暂停 */
+  var tapTimer = null, wasIdle = false;
+  video.addEventListener('pointerdown', function(){
+    wasIdle = player.classList.contains('idle');   /* 记录触摸前的状态，避免被 wake 覆盖 */
+  }, true);
+  video.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('.pctl')) return;
+    if (tapTimer){                      /* 280ms 内第二次点击 → 双击 */
+      clearTimeout(tapTimer); tapTimer = null;
+      if (video.paused || video.ended){
+        ensureSrc();
+        var pr = video.play();
+        if (pr && pr.catch) pr.catch(function(){});
+        player.classList.remove('hide-poster');
+      } else {
+        video.pause();
+      }
+      player.classList.remove('idle');
+      return;
+    }
+    var hidden = wasIdle || player.classList.contains('idle');
+    clearTimeout(idleTimer);
+    if (hidden){
+      player.classList.remove('idle');   /* 隐藏中 → 立即显示 */
+      idleTimer = setTimeout(function(){
+        if (!video.paused && !video.ended && !scrubbing) player.classList.add('idle');
+      }, 2500);
+    }
+    tapTimer = setTimeout(function(){
+      tapTimer = null;
+      if (!hidden) player.classList.add('idle');
+    }, 280);
   });
 
   /* 加载中 / 失败状态 */
@@ -1465,7 +1497,8 @@
   ['pointermove','pointerdown','touchstart','focusin'].forEach(function(ev){
     player.addEventListener(ev, wakeControls, {passive:true});
   });
-  player.addEventListener('pointerleave', function(){
+  player.addEventListener('pointerleave', function(e){
+    if (e && e.pointerType && e.pointerType !== 'mouse') return;  /* 触屏抬手不算离开 */
     clearTimeout(idleTimer);
     if (!video.paused) player.classList.add('idle');
   });
@@ -1484,13 +1517,32 @@
     '<div class="vol"><button data-act="mute" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2z"/></svg></button>' +
     '<input type="range" min="0" max="1" step="0.01" value="1" aria-label="音量"></div>' +
     '<button data-act="tier" class="tier" aria-label="切换帧率" style="display:none">120 帧</button>' +
-    '<button data-act="fs" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3H4zm16 0V4h-5v2h3v3h2zM4 15v5h5v-2H6v-3H4zm16 0v3h-3v2h5v-5h-2z"/></svg></button>';
+    '<button data-act="fs" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>';
   player.appendChild(ctl);
   var fill = ctl.querySelector('.track i'), timeEl = ctl.querySelector('.t');
   var track = ctl.querySelector('.track');
   var volInput = ctl.querySelector('.vol input');
   var muteBtn = ctl.querySelector('[data-act=mute]');
   var tierBtn = ctl.querySelector('[data-act=tier]');
+  var fsBtn = ctl.querySelector('[data-act=fs]');
+
+  /* 全屏图标：进入 / 退出两套，状态同步 */
+  var IC_FS_IN = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+  var IC_FS_OUT = '<svg viewBox="0 0 24 24"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>';
+  function fsOn(){
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || video.webkitDisplayingFullscreen);
+  }
+  function syncFs(){
+    var on = fsOn();
+    fsBtn.innerHTML = on ? IC_FS_OUT : IC_FS_IN;
+    fsBtn.setAttribute('aria-label', on ? '退出全屏' : '全屏');
+    fsBtn.setAttribute('title', on ? '退出全屏' : '全屏');
+  }
+  ['fullscreenchange','webkitfullscreenchange','msfullscreenchange','webkitbeginfullscreen','webkitendfullscreen']
+    .forEach(function(ev){ document.addEventListener(ev, syncFs); });
+  video.addEventListener('webkitbeginfullscreen', syncFs);
+  video.addEventListener('webkitendfullscreen', syncFs);
+  syncFs();
 
   /* 帧率档位：默认 120 原档，可切 60 流畅档；选择记在本地 */
   var tier = '120';
@@ -1588,9 +1640,21 @@
       muteBtn.classList.toggle('off', video.muted);
     }
     if (act === 'fs'){
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (player.requestFullscreen) player.requestFullscreen();
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      if (fsOn()){
+        if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) video.webkitExitFullscreen();
+        else if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        else if (document.msExitFullscreen) document.msExitFullscreen();
+      } else {
+        var req = player.requestFullscreen || player.webkitRequestFullscreen || player.msRequestFullscreen;
+        if (req){
+          var pr2 = req.call(player);
+          if (pr2 && pr2.catch) pr2.catch(function(){ if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); });
+        } else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      }
+      wakeControls();
+      setTimeout(syncFs, 120);
+      setTimeout(syncFs, 600);
     }
     if (act === 'tier'){
       if (!curFilm || !curFilm.src60) return;
