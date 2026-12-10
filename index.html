@@ -357,6 +357,8 @@
     border-radius:10px;overflow:hidden;max-height:70vh;
     display:flex;align-items:center;justify-content:center;
   }
+  /* 竖版作品：不吃 max-height，保持完整画幅（封面集数不会被裁） */
+  .player.tall{max-height:none}
   .player video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#05070E;display:block;margin:auto}
   /* 全屏：清掉内联画幅、去边框圆角，横竖屏统一居中留黑 */
   .player:fullscreen{width:100vw;height:100vh;max-height:100vh;aspect-ratio:auto!important;
@@ -364,7 +366,7 @@
   .player:fullscreen video{max-height:100vh;max-width:100vw}
   .poster{
     position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;
-    background-size:cover;background-position:center 30%;
+    background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#05070E;
   }
   .poster::before{content:"";position:absolute;inset:0;background:rgba(5,7,14,.45)}
   .poster i{
@@ -509,7 +511,8 @@
     h1{font-size:28px}
     .stats b{font-size:22px}
     .cinfo{gap:32px}
-    .player,.player video{max-height:62vh}
+    .player:not(.tall){max-height:62vh}
+    .player:not(.tall) video{max-height:62vh}
   }
 
   /* ---------- 移动菜单 ---------- */
@@ -1306,9 +1309,10 @@
     sheetJump.style.display = '';
     setPoster((w.videos[0] && w.videos[0].poster) || w.cover);
 
-    // 播放器画幅
+    // 播放器画幅：竖版不再被 max-height 压扁，保证 9:16 完整显示封面与集数
     player.style.aspectRatio = w.ratio;
     player.style.width = vertical ? 'min(400px,100%)' : '100%';
+    player.classList.toggle('tall', !!vertical);
 
     eps.innerHTML = '';
     if (w.videos.length > 1){
