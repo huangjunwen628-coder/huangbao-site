@@ -850,7 +850,10 @@
 
   /* ---------------- 图片：WebP 优先 + JPG 兜底 + 懒加载 + 失败重试 ---------------- */
   /* 先真机检测能不能解 WebP：安卓微信 X5 常见"声明支持、实际解不出"，不能信 <picture type> */
-  var FORCE_JPG = /[?&]jpg=1/.test(location.search);  /* 兼容性排查开关：加 ?jpg=1 强制走 JPG */
+  var UA_STR = navigator.userAgent || '';
+  /* 安卓微信（X5 内核）历史上存在"声称支持 WebP、解码却是空白"的问题，直接走 JPG 更稳 */
+  var UA_ANDROID_WX = /Android/i.test(UA_STR) && /MicroMessenger/i.test(UA_STR);
+  var FORCE_JPG = /[?&]jpg=1/.test(location.search) || UA_ANDROID_WX;  /* 兼容性排查开关：加 ?jpg=1 强制走 JPG */
   var WEBP_OK = !FORCE_JPG && (function(){
     try {
       var c = document.createElement('canvas');
@@ -875,7 +878,15 @@
     (root || document).querySelectorAll('img[data-skel]').forEach(function(im){
       if (im.dataset.bound) return;
       im.dataset.bound = '1';
-      im.addEventListener('load', function(){ im.classList.add('ok'); });
+      im.addEventListener('load', function(){
+        /* 有的内核不报错，但把 WebP 解成 0×0 空白 —— 一样要回退 JPG */
+        if (!im.naturalWidth && im.dataset.jpg && /\.webp(\?|$)/i.test(im.currentSrc || im.src || '') && !im.dataset.fb){
+          im.dataset.fb = '1';
+          im.src = im.dataset.jpg;
+          return;
+        }
+        im.classList.add('ok');
+      });
       im.addEventListener('error', function(){
         var jpg = im.dataset.jpg;
         if (jpg && /\.webp(\?|$)/i.test(im.currentSrc || im.src || '') && !im.dataset.fb){
