@@ -800,7 +800,7 @@
       <div class="shead">
         <div class="sp">
           <div class="player" id="player">
-            <video id="video" playsinline preload="metadata" controlsList="nodownload"></video>
+            <video id="video" playsinline webkit-playsinline x5-playsinline preload="metadata" controlsList="nodownload"></video>
             <div class="poster" id="poster"><i></i></div>
           </div>
           <div class="eps" id="eps"></div>
@@ -839,29 +839,47 @@
   var CAT_ORDER = ['costume','char','scene','prop','look'];
   function assetSrc(w, name){
     if (!name) return '';
-    if (/^(data:|blob:|https?:|\.\.?\/|\/)/.test(name)) return name;   /* 素材库里已是完整相对路径，直接用 */
+    /* 已是完整路径（相对、绝对、http）或已带扩展名 → 直接用，别再拼前缀 */
+    if (/^(data:|blob:|https?:|\.\.?\/|\/|assets\/)/.test(name)) return name;
+    if (/\.[A-Za-z0-9]{2,5}$/.test(name)) return name;
     return 'assets/gallery/' + w.id + '/' + name + '.jpg';
   }
 
   /* ---------------- 图片：WebP 优先 + JPG 兜底 + 懒加载 + 失败重试 ---------------- */
+  /* 先真机检测能不能解 WebP：安卓微信 X5 常见"声明支持、实际解不出"，不能信 <picture type> */
+  var FORCE_JPG = /[?&]jpg=1/.test(location.search);  /* 兼容性排查开关：加 ?jpg=1 强制走 JPG */
+  var WEBP_OK = !FORCE_JPG && (function(){
+    try {
+      var c = document.createElement('canvas');
+      c.width = c.height = 1;
+      return c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+    } catch(e){ return false; }
+  })();
   function webpOf(src){
+    if (!WEBP_OK) return '';
     if (!/\.(jpg|jpeg|png)$/i.test(src || '')) return '';
     return src.replace(/\.(jpg|jpeg|png)$/i, '.webp');
   }
-  /* <picture> 里 WebP 优先，浏览器不支持或文件缺失会自动落到 JPG，老设备不会白屏 */
+  /* 直接输出 <img>：不套 <picture>，老内核也能正常渲染；挂了先回 JPG 再重试一次 */
   function pic(src, alt, eager){
     var w = webpOf(src);
-    var img = '<img src="' + src + '" alt="' + (alt || '') + '" data-skel="1" ' +
-      (eager ? '' : 'loading="lazy" ') + 'decoding="async" draggable="false">';
-    return '<picture>' + (w ? '<source type="image/webp" srcset="' + w + '">' : '') + img + '</picture>';
+    var real = w || src;
+    return '<img src="' + real + '" data-jpg="' + src + '" alt="' + (alt || '') + '" data-skel="1" ' +
+      (eager ? '' : 'loading="lazy" ') + 'draggable="false">';
   }
-  /* 图挂了自动重试一次（加时间戳绕开浏览器缓存的失败记录），成功后去掉骨架底色 */
+  /* 图挂了：WebP 失败先换 JPG，仍失败再加时间戳重试一次 */
   function watchImages(root){
     (root || document).querySelectorAll('img[data-skel]').forEach(function(im){
       if (im.dataset.bound) return;
       im.dataset.bound = '1';
       im.addEventListener('load', function(){ im.classList.add('ok'); });
       im.addEventListener('error', function(){
+        var jpg = im.dataset.jpg;
+        if (jpg && /\.webp(\?|$)/i.test(im.currentSrc || im.src || '') && !im.dataset.fb){
+          im.dataset.fb = '1';
+          im.src = jpg;
+          return;
+        }
         if (im.dataset.retried){ return; }
         im.dataset.retried = '1';
         var u = (im.currentSrc || im.src || '').split('?')[0];

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>站点体检</title>
+<style>
+  body{margin:0;padding:18px;background:#0B0E16;color:#E8EAF2;font:14px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  h1{font-size:16px;margin:0 0 6px}
+  .box{border:1px solid #2A3147;border-radius:10px;padding:12px;margin:12px 0;background:#111624}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  figure{margin:0;width:46%}
+  figure img{width:100%;height:110px;object-fit:cover;background:#242B3F;border-radius:6px;display:block}
+  figcaption{font-size:11px;color:#9AA3B8;margin-top:4px;word-break:break-all}
+  #log{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#C9B48C}
+  .ok{color:#7ED49B}.bad{color:#F0827A}
+</style>
+</head>
+<body>
+<h1>站点体检 · 静态部分</h1>
+<div class="box">
+  <div class="row">
+    <figure><img src="assets/covers/P0930_cover.jpg" alt=""><figcaption>① ASCII 文件名 JPG</figcaption></figure>
+    <figure><img src="assets/covers/P0930_cover.webp" alt=""><figcaption>② ASCII 文件名 WebP</figcaption></figure>
+  </div>
+</div>
+<div class="box">
+  <div class="row">
+    <figure><img id="cn1" alt=""><figcaption>③ 中文文件名 JPG</figcaption></figure>
+    <figure><img id="cn2" alt=""><figcaption>④ 中文文件名 WebP</figcaption></figure>
+  </div>
+</div>
+<div class="box">
+  <div>脚本执行：<b id="js">未执行（脚本被拦或语法不支持）</b></div>
+  <div>WebP 解码：<b id="webp">-</b></div>
+  <div>UA：<span id="ua" style="font-size:11px;color:#9AA3B8;word-break:break-all">-</span></div>
+</div>
+<div class="box"><div id="log">检测中…</div></div>
+<script>
+(function(){
+  var log=[];
+  window.onerror=function(m){ log.push('JS错误：'+m); document.getElementById('log').textContent=log.join('\n'); };
+  document.getElementById('js').textContent='已执行';
+  document.getElementById('js').className='ok';
+  try{
+    var c=document.createElement('canvas'); c.width=c.height=1;
+    var w=c.toDataURL('image/webp').indexOf('data:image/webp')===0;
+    document.getElementById('webp').textContent=w?'支持':'不支持';
+    document.getElementById('webp').className=w?'ok':'bad';
+  }catch(e){ document.getElementById('webp').textContent='异常'; }
+  document.getElementById('ua').textContent=navigator.userAgent;
+
+  /* 中文名图片：用页面同源相对路径，模拟站点真实加载方式 */
+  var list=[];
+  fetch('data.js',{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    var m=t.match(/assets\/[^"'\s)]+[^\x00-\x7F][^"'\s)]+\.jpg/);
+    var m2=t.match(/assets\/[^"'\s)]+[^\x00-\x7F][^"'\s)]+\.webp/);
+    var a=document.getElementById('cn1'), b=document.getElementById('cn2');
+    if(m){ a.src=m[0]; a.onload=function(){log.push('③ 中文JPG 成功');}; a.onerror=function(){log.push('③ 中文JPG 失败');}; }
+    if(m2){ b.src=m2[0]; b.onload=function(){log.push('④ 中文WebP 成功');}; b.onerror=function(){log.push('④ 中文WebP 失败');}; }
+    log.push('中文文件名样例：'+(m?m[0].split('/').pop():'未找到'));
+    setTimeout(function(){
+      var imgs=document.images, out=[];
+      for(var i=0;i<imgs.length;i++){
+        out.push((i+1)+'：'+(imgs[i].complete&&imgs[i].naturalWidth>0?'✅ ':'❌ ')+imgs[i].naturalWidth+'×'+imgs[i].naturalHeight+' '+imgs[i].currentSrc.split('/').pop());
+      }
+      document.getElementById('log').textContent=log.concat(out).join('\n');
+    },2500);
+  }).catch(function(e){ log.push('读取 data.js 失败：'+e); document.getElementById('log').textContent=log.join('\n'); });
+})();
+</script>
+</body>
+</html>
