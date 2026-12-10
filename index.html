@@ -1304,8 +1304,7 @@
     siEn.textContent = w.en;
     refreshSheetMeta();
     sheetJump.style.display = '';
-    poster.style.background = '';
-    poster.style.backgroundImage = 'url("' + w.cover + '")';
+    setPoster((w.videos[0] && w.videos[0].poster) || w.cover);
 
     // 播放器画幅
     player.style.aspectRatio = w.ratio;
@@ -1320,6 +1319,7 @@
         b.addEventListener('click', function(){
           Array.prototype.forEach.call(eps.children, function(x){ x.className = ''; });
           b.className = 'on';
+          setPoster(v.poster || w.cover);
           loadVideo(v.src);
         });
         eps.appendChild(b);
@@ -1354,6 +1354,13 @@
       return "file:///" + s.replace(/\\/g, "/");
     }
     return s.replace(/\\/g, "/");
+  }
+
+  /* 封面（播放器静帧）——每集可带自己的封面，没配就退回作品封面 */
+  function setPoster(url){
+    url = url || '';
+    poster.style.background = url ? '' : '#06080F';
+    poster.style.backgroundImage = url ? 'url("' + url + '")' : 'none';
   }
 
   /* 点画面才真正开始拉流：进浮层不预载，省流量也不会卡在「00:00 / 00:00」 */
