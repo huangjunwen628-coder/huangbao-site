@@ -729,24 +729,24 @@ window.SITE_DATA = {
       "type": "竖屏 · 海外 · 都市",
       "spec": "1080×1920 · EP16 / EP17 / EP19",
       "ratio": "9/16",
-      "cover": "assets/covers/P12_cover.jpg",
-      "card": "assets/covers/P12_card.jpg",
+      "cover": "assets/covers/P12_cover_v2.jpg",
+      "card": "assets/covers/P12_card_v2.jpg",
       "logline": "诺拉被前男友托比强行绑走，马丁前来营救；马丁将诺拉带回家后，听到诺拉缩在浴室哭泣，自此发誓护她一生。",
       "videos": [
         {
           "name": "EP16",
-          "src": "assets/video/p12_ep16.mp4",
-          "poster": "assets/covers/p12_ep16_cover.jpg"
+          "src": "assets/video/p12_ep16_v2.mp4",
+          "poster": "assets/covers/p12_ep16_cover_v2.jpg"
         },
         {
           "name": "EP17",
-          "src": "assets/video/p12_ep17.mp4",
-          "poster": "assets/covers/p12_ep17_cover.jpg"
+          "src": "assets/video/p12_ep17_v2.mp4",
+          "poster": "assets/covers/p12_ep17_cover_v2.jpg"
         },
         {
           "name": "EP19",
-          "src": "assets/video/p12_ep19.mp4",
-          "poster": "assets/covers/p12_ep19_cover.jpg"
+          "src": "assets/video/p12_ep19_v2.mp4",
+          "poster": "assets/covers/p12_ep19_cover_v2.jpg"
         }
       ],
       "assets": {
