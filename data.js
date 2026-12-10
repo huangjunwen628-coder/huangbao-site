@@ -1127,31 +1127,31 @@ window.SITE_DATA = {
         "prop": [
           [
             "prop_01",
-            "道具细节 01"
+            "手机 · Topco 来电"
           ],
           [
             "prop_05",
-            "道具细节 05"
+            "手机 · Topco 通话中"
           ],
           [
-            "assets/gallery/library/微信图片_20261119150511_315_826_mxfu8snv.jpg",
+            "assets/gallery/library/P12_道具_手机-黑色正面.jpg",
             "微信图片_20261119150511_315_826"
           ],
           [
-            "assets/gallery/library/微信图片_20261120201232_392_826_mxfu8snv.jpg",
+            "assets/gallery/library/P12_道具_手机-来电界面.jpg",
             "微信图片_20261120201232_392_826"
           ],
           [
-            "assets/gallery/library/微信图片_20261120203259_682_4_mxfu8snv.jpg",
+            "assets/gallery/library/P12_道具_手机-正反面对照.jpg",
             "微信图片_20261120203259_682_4"
           ],
           [
             "prop_03",
-            "道具细节 03"
+            "黑色轿车 · 四视图"
           ],
           [
             "prop_04",
-            "道具细节 04"
+            "黑色 SUV · 前侧 45°"
           ],
           [
             "assets/gallery/library/暴雨霸总救场动线图_mxfu8snt.jpg",
@@ -1159,14 +1159,14 @@ window.SITE_DATA = {
           ],
           [
             "prop_02",
-            "道具细节 02"
+            "黑色手枪 · 侧视"
           ],
           [
-            "assets/gallery/library/微信图片_20261120094607_64_472_mxfu8snv.jpg",
+            "assets/gallery/library/P12_道具_黑色长柄雨伞-收起.jpg",
             "微信图片_20261120094607_64_472"
           ],
           [
-            "assets/gallery/library/微信图片_20261120094607_65_472_mxfu8snw.jpg",
+            "assets/gallery/library/P12_道具_黑色长柄雨伞-撑开.jpg",
             "微信图片_20261120094607_65_472"
           ]
         ],
