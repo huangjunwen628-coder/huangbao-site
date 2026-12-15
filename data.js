@@ -1403,7 +1403,7 @@ window.SITE_DATA = {
             "做饭围裙"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_服装与道具_01_做饭围裙-吃货_mxfs9dib.jpg",
+            "assets/gallery/library/P13_闻香识尔_服装与道具_01_做饭围裙-吃货_mxfs9dib.jpg",
             "P13_闻香识尔_服装与道具_01_做饭围裙-吃货"
           ],
           [
@@ -1419,17 +1419,17 @@ window.SITE_DATA = {
             "沾污的衣服"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_服装与道具_05_洒在身上后_mxfs9did.jpg",
+            "assets/gallery/library/P13_闻香识尔_服装与道具_05_洒在身上后_mxfs9did.jpg",
             "P13_闻香识尔_服装与道具_05_洒在身上后"
           ]
         ],
         "char": [
           [
-            "assets/gallery/library/P13_闻香识你_角色资产_03_姜琉璃三视图_mxfscx85.jpg",
+            "assets/gallery/library/P13_闻香识尔_角色资产_03_姜琉璃三视图_mxfscx85.jpg",
             "P13_闻香识尔_角色资产_03_姜琉璃三视图"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_角色资产_02_姜琉璃三视图-脱去外套_mxfscx85.jpg",
+            "assets/gallery/library/P13_闻香识尔_角色资产_02_姜琉璃三视图-脱去外套_mxfscx85.jpg",
             "P13_闻香识尔_角色资产_02_姜琉璃三视图-脱去外套"
           ],
           [
@@ -1437,7 +1437,7 @@ window.SITE_DATA = {
             "林默鱼 · 三视图"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_角色资产_06_林默鱼三视图2-居家_mxfscx85.jpg",
+            "assets/gallery/library/P13_闻香识尔_角色资产_06_林默鱼三视图2-居家_mxfscx85.jpg",
             "P13_闻香识尔_角色资产_06_林默鱼三视图2-居家"
           ],
           [
@@ -1449,21 +1449,21 @@ window.SITE_DATA = {
             "林婉鱼 · 三视图"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_角色资产_13_姜琉璃四视图_mxfscx85.jpg",
+            "assets/gallery/library/P13_闻香识尔_角色资产_13_姜琉璃四视图_mxfscx85.jpg",
             "P13_闻香识尔_角色资产_13_姜琉璃四视图"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_角色资产_09_哥哥林默鱼四视图_mxfscx85.jpg",
+            "assets/gallery/library/P13_闻香识尔_角色资产_09_哥哥林默鱼四视图_mxfscx85.jpg",
             "P13_闻香识尔_角色资产_09_哥哥林默鱼四视图"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_角色资产_10_妹妹林婉鱼_mxfscx85.jpg",
+            "assets/gallery/library/P13_闻香识尔_角色资产_10_妹妹林婉鱼_mxfscx85.jpg",
             "P13_闻香识尔_角色资产_10_妹妹林婉鱼"
           ]
         ],
         "scene": [
           [
-            "assets/gallery/library/P13_闻香识你_场景资产_08_开场图_mxfsb8k1.jpg",
+            "assets/gallery/library/P13_闻香识尔_场景资产_08_开场图_mxfsb8k1.jpg",
             "P13_闻香识尔_场景资产_08_开场图"
           ],
           [
@@ -1471,11 +1471,11 @@ window.SITE_DATA = {
             "开场 · 外景"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_场景资产_11_开场黑白线稿_mxfsb8k1.jpg",
+            "assets/gallery/library/P13_闻香识尔_场景资产_11_开场黑白线稿_mxfsb8k1.jpg",
             "P13_闻香识尔_场景资产_11_开场黑白线稿"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_场景资产_09_开场深度图_mxfsb8k1.jpg",
+            "assets/gallery/library/P13_闻香识尔_场景资产_09_开场深度图_mxfsb8k1.jpg",
             "P13_闻香识尔_场景资产_09_开场深度图"
           ],
           [
@@ -1487,7 +1487,7 @@ window.SITE_DATA = {
             "公交车站"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_场景资产_04_公交车内转公交车站_mxfsb8k1.jpg",
+            "assets/gallery/library/P13_闻香识尔_场景资产_04_公交车内转公交车站_mxfsb8k1.jpg",
             "P13_闻香识尔_场景资产_04_公交车内转公交车站"
           ],
           [
@@ -1503,15 +1503,15 @@ window.SITE_DATA = {
             "闺蜜家 · 餐桌"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_场景资产_18_闺蜜家_mxfsb8jy.jpg",
+            "assets/gallery/library/P13_闻香识尔_场景资产_18_闺蜜家_mxfsb8jy.jpg",
             "P13_闻香识尔_场景资产_18_闺蜜家"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_场景资产_12_截图_00_03_698_mxfsb8k1.jpg",
+            "assets/gallery/library/P13_闻香识尔_场景资产_12_截图_00_03_698_mxfsb8k1.jpg",
             "P13_闻香识尔_场景资产_12_截图_00_03_698"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_场景资产_14_闺蜜家-家政洗衣区_mxfsb8hr.jpg",
+            "assets/gallery/library/P13_闻香识尔_场景资产_14_闺蜜家-家政洗衣区_mxfsb8hr.jpg",
             "P13_闻香识尔_场景资产_14_闺蜜家-家政洗衣区"
           ]
         ],
@@ -1537,15 +1537,15 @@ window.SITE_DATA = {
             "单肩休闲包"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_服装与道具_08_带米粒的饭勺_mxfsa568.jpg",
+            "assets/gallery/library/P13_闻香识尔_服装与道具_08_带米粒的饭勺_mxfsa568.jpg",
             "P13_闻香识尔_服装与道具_08_带米粒的饭勺"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_服装与道具_12_脏衣盆_mxfsa56b.jpg",
+            "assets/gallery/library/P13_闻香识尔_服装与道具_12_脏衣盆_mxfsa56b.jpg",
             "P13_闻香识尔_服装与道具_12_脏衣盆"
           ],
           [
-            "assets/gallery/library/P13_闻香识你_服装与道具_06_冒着热气的菜_mxfsaag7.jpg",
+            "assets/gallery/library/P13_闻香识尔_服装与道具_06_冒着热气的菜_mxfsaag7.jpg",
             "P13_闻香识尔_服装与道具_06_冒着热气的菜"
           ]
         ]
